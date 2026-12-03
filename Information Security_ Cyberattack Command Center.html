@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Information Security: The Types of Cyberattacks on Information Systems</title>
+<style>
+:root{color-scheme:dark;--bg:#03050a;--cy:#00f3ff;--em:#00ff88;--cr:#ff003c;--acc:#00f3ff;--glass:rgba(6,14,24,.55);--ink:#cfeaff;--sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:500 15px/1.45 Rajdhani,system-ui,sans-serif}
+body[data-mode="1"]{--acc:#ff003c}body[data-mode="2"]{--acc:#00ff88}
+canvas{position:fixed;inset:0;display:block}
+.g{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--acc) 25%,transparent),inset 0 0 20px rgba(0,243,255,.04);transition:border-color .5s,box-shadow .5s}
+.btn{font:700 12px Orbitron,monospace;letter-spacing:.12em;color:var(--acc);background:rgba(0,20,30,.5);border:1px solid var(--acc);padding:10px 14px;border-radius:6px;cursor:pointer;transition:.25s}
+.btn:hover,.btn.on{background:var(--acc);color:#001018;box-shadow:0 0 18px var(--acc)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#top{position:fixed;left:12px;right:12px;top:calc(10px + var(--sa-t));display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;z-index:5}
+#top h1{font:700 12px Orbitron,monospace;letter-spacing:.14em;color:var(--acc);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 12px var(--acc)}
+#cnt{font:700 15px Orbitron,monospace;color:#fff}
+#top .btn{padding:7px 10px;font-size:11px}
+#panel{position:fixed;left:12px;top:calc(68px + var(--sa-t));width:min(350px,calc(100vw - 24px));max-height:calc(100% - 200px - var(--sa-t));overflow:auto;padding:16px 18px;border-radius:12px;z-index:4;transition:transform .45s,opacity .45s}
+#panel.hide{transform:translateX(-110%);opacity:0;pointer-events:none}
+#panel h2{font:700 17px Orbitron,monospace;color:#fff;margin:8px 0;letter-spacing:.05em}
+#panel h3{font:700 11px Orbitron,monospace;letter-spacing:.16em;color:var(--acc);margin:14px 0 6px}
+#panel p{font-size:15px}#panel code{color:var(--cr);font-family:ui-monospace,monospace}
+.sev{display:inline-block;font:700 11px Orbitron,monospace;letter-spacing:.14em;padding:3px 8px;border:1px solid;border-radius:4px}
+#panel li{list-style:none;padding:5px 0 5px 25px;position:relative;cursor:pointer;color:#bfe4ff}
+#panel li:before{content:"";position:absolute;left:0;top:8px;width:13px;height:13px;border:1px solid var(--em);border-radius:3px}
+#panel li.ok:before{background:var(--em);box-shadow:0 0 8px var(--em)}
+.fix{position:fixed;bottom:calc(16px + var(--sa-b));z-index:5}
+#prev{left:12px}#next{right:12px}
+#sim{left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:12px;white-space:nowrap}
+#sim.off{display:none}
+#status{left:50%;transform:translateX(-50%);bottom:calc(86px + var(--sa-b));font:700 11px Orbitron,monospace;letter-spacing:.22em;color:var(--acc);text-shadow:0 0 10px var(--acc);white-space:nowrap}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:2;transition:box-shadow .6s}
+body[data-mode="1"] #vig{box-shadow:inset 0 0 170px 30px rgba(255,0,60,.38);animation:pl 1s infinite alternate}
+body[data-mode="2"] #vig{box-shadow:inset 0 0 150px 20px rgba(0,255,136,.16)}
+@keyframes pl{to{opacity:.45}}
+#boot{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);color:var(--cy);font:700 13px ui-monospace,Consolas,monospace;letter-spacing:.16em;text-align:center;padding:24px;line-height:1.6}
+.ring{width:54px;height:54px;border-radius:50%;border:3px solid rgba(0,243,255,.2);border-top-color:var(--cy);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#boot.err{color:#ff6b88;letter-spacing:.04em}#boot.err .ring{display:none}
+@media(max-width:820px){#top h1{display:none}#top{justify-content:space-between}#sim{bottom:calc(66px + var(--sa-b))}#status{bottom:calc(136px + var(--sa-b))}#sim .btn{padding:8px 7px;font-size:9px;letter-spacing:.05em}}
+@media(prefers-reduced-motion:reduce){#vig{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="vig"></div>
+<div id="boot"><div class="ring"></div><p id="bt">Starting 3D engine…</p></div>
+<div id="top" class="g"><h1>INFORMATION SECURITY: THE TYPES OF CYBERATTACKS ON INFORMATION SYSTEMS</h1><b id="cnt">01 / 06</b><button class="btn" id="tp">INTEL</button><button class="btn" id="ao">AUTO-ORBIT: OFF</button></div>
+<aside id="panel" class="g"></aside>
+<div id="status" class="fix"></div>
+<div id="sim" class="g fix"><button class="btn" data-m="0">[ NORMAL STATE ]</button><button class="btn" data-m="1">[ SIMULATE ATTACK ]</button><button class="btn" data-m="2">[ ACTIVATE DEFENSE ]</button></div>
+<button class="btn fix g" id="prev">&larr; PREVIOUS</button><button class="btn fix g" id="next">NEXT &rarr;</button>
+
+<script>
+window.__start=()=>{
+const CY=0x00f3ff,EM=0x00ff88,BL=0x0066ff,CR=0xff003c,AM=0xff9900,VI=0xb800ff,GD=0xffcc33;
+const V3=THREE.Vector3,C=THREE.Color,_c=new C(),$=s=>document.querySelector(s);
+const AD=THREE.AdditiveBlending,PI=Math.PI;
+/* ---------- renderer / camera / post ---------- */
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
+document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new C(0x03050a);scene.fog=new THREE.FogExp2(0x03050a,.011);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,700);camera.position.set(0,40,90);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.06;controls.autoRotateSpeed=.9;controls.maxDistance=100;
+const composer=new THREE.EffectComposer(renderer);
+composer.addPass(new THREE.RenderPass(scene,camera));
+const bloom=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.1,.7,.1);composer.addPass(bloom);
+/* ---------- helpers ---------- */
+const mat=(c,o=1)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:AD,depthWrite:false});
+const lmat=(c,o=1)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o,blending:AD,depthWrite:false});
+const mesh=(g,m,p)=>{const o=new THREE.Mesh(g,m);if(p)o.position.set(p[0],p[1],p[2]);return o};
+const wire=(g,c,o=.8)=>new THREE.LineSegments(new THREE.EdgesGeometry(g),lmat(c,o));
+const L=(a,c,o=1)=>new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(a,3)),lmat(c,o));
+const P=(n,c,s,o=1)=>{const p=new THREE.Points(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(n*3),3)),new THREE.PointsMaterial({color:c,size:s,transparent:true,opacity:o,blending:AD,depthWrite:false}));p.frustumCulled=false;return p};
+const tint=(m,a,b,k)=>m.color.set(a).lerp(_c.set(b),k);
+const heat=(m,h)=>m.color.set(CY).lerp(_c.set(AM),Math.min(1,h*2)).lerp(_c.set(CR),Math.max(0,h*2-1));
+const sm=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+const SP=new THREE.SphereGeometry(1,10,8);
+const ball=(m,r,p)=>{const o=mesh(SP,m,p);o.scale.setScalar(r);return o};
+const tor=(r,t,s,seg,c,o)=>mesh(new THREE.TorusGeometry(r,t,s,seg),mat(c,o));
+/* ---------- environment ---------- */
+const floor=new THREE.GridHelper(420,105,0x0a7a99,0x073049);floor.position.y=-16;floor.material.transparent=true;floor.material.opacity=.4;scene.add(floor);
+{const n=1200,a=[];for(let i=0;i<n;i++){const v=new V3(Math.random()-.5,Math.random()-.2,Math.random()-.5).normalize().multiplyScalar(140+Math.random()*160);a.push(v.x,v.y,v.z)}
+scene.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(a,3)),new THREE.PointsMaterial({color:0x6fb8ff,size:1.3,transparent:true,opacity:.6,fog:false,depthWrite:false})))}
+
+/* ===== SLIDE 1: CORE INFORMATION SYSTEM ===== */
+function s1(){const g=new THREE.Group(),O=new V3(0,5,0);
+for(let i=0;i<5;i++){const r=5.2-i*.7,c=i%2?BL:CY,geo=new THREE.CylinderGeometry(r,r+.35,2.2,32,1,true),w=wire(geo,c,.65);w.position.y=i*2.5;g.add(mesh(geo,mat(c,.12),[0,i*2.5,0]),w)}
+const hx=new THREE.Group(),N=48,im=new THREE.InstancedMesh(SP,mat(0xffffff,.95),N*2),d=new THREE.Object3D(),col=new C(),rg=[];
+for(let i=0;i<N*2;i++){const s=i%2,k=(i>>1)/N,a=k*PI*6+s*PI;d.position.set(Math.cos(a)*1.6,k*10.5,Math.sin(a)*1.6);d.scale.setScalar(.17);d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,col.set(s?GD:CY))}
+for(let k=0;k<N;k+=2){const a=k/N*PI*6,y=k/N*10.5;rg.push(Math.cos(a)*1.6,y,Math.sin(a)*1.6,-Math.cos(a)*1.6,y,-Math.sin(a)*1.6)}
+hx.add(im,L(rg,EM,.4));g.add(hx);
+const rings=[];[[7.5,3,CY],[9,6,EM],[10.5,9,BL]].forEach(([r,y,c],i)=>{const q=new THREE.Group(),t=[];q.add(tor(r,.06,6,90,c,.9));
+ for(let k=0;k<72;k++){const a=k/72*6.2832,l=k%6?.35:.8;t.push(Math.cos(a)*r,Math.sin(a)*r,0,Math.cos(a)*(r+l),Math.sin(a)*(r+l),0)}
+ q.add(L(t,c,.7));q.rotation.x=PI/2+(i-1)*.22;q.position.y=y;g.add(q);rings.push(q)});
+const sats=[],S=[],bm=[];
+for(let i=0;i<12;i++){const a=i/12*6.2832,p=new V3(Math.cos(a)*17,3+Math.sin(i*1.7)*5,Math.sin(a)*17),s=new THREE.Group();
+ s.position.copy(p);s.add(wire(new THREE.IcosahedronGeometry(1.1,0),CY,.9),ball(mat(EM,.8),.4));g.add(s);sats.push(s);S.push(p);bm.push(O.x,O.y,O.z,p.x,p.y,p.z)}
+g.add(L(bm,CY,.35));const pl=P(12,0xaaffff,.6);g.add(pl);
+return{g,cam:[13,-3,25],tgt:[0,6,0],update(t){hx.rotation.y=t*.7;rings.forEach((r,i)=>r.rotation.z=t*.3*(i+1)*(i%2?-1:1));
+ sats.forEach((s,i)=>{s.rotation.y=t*.8+i;s.rotation.x=t*.5});
+ S.forEach((p,i)=>{const f=(t*.5+i*.13)%1,a=pl.geometry.attributes.position;a.setXYZ(i,O.x+(p.x-O.x)*f,O.y+(p.y-O.y)*f,O.z+(p.z-O.z)*f)});pl.geometry.attributes.position.needsUpdate=true}}}
+
+/* ===== SLIDE 2: SQL INJECTION ===== */
+function s2(){const g=new THREE.Group(),cm=[];
+const tg=new THREE.CylinderGeometry(2,2,18,24,1,true);tg.rotateZ(PI/2);tg.translate(-1,0,0);
+g.add(mesh(tg,mat(CY,.07)),wire(tg,CY,.4));
+const hr=[];for(let i=0;i<9;i++){const r=tor(2.25,.05,4,6,BL,.9);r.rotation.y=PI/2;r.position.x=-9+i*2;g.add(r);hr.push(r)}
+const core=new THREE.Group();core.position.x=8;g.add(core);
+for(let i=0;i<7;i++){const dg=new THREE.CylinderGeometry(3,3,.3,32),m=mat(CY,.35),w=wire(dg,CY,.8);w.position.y=(i-3)*.6;cm.push(m,w.material);core.add(mesh(dg,m,[0,(i-3)*.6,0]),w)}
+const dome=wire(new THREE.SphereGeometry(4.2,24,12,0,6.2832,0,PI/2),CY,.35);dome.position.y=-1.9;cm.push(dome.material);core.add(dome);
+const cg=new THREE.ConeGeometry(.22,1.3,4);cg.rotateZ(-PI/2);const sM=mat(CR,1),sh=[],pk=[],ob=[],pM=mat(CY,.95),oM=mat(AM,.95);
+for(let i=0;i<26;i++){const s=mesh(cg,sM);g.add(s);sh.push(s)}
+for(let i=0;i<22;i++){const s=ball(pM,.16);g.add(s);pk.push(s)}
+for(let i=0;i<14;i++){const s=ball(oM,.22);g.add(s);ob.push(s)}
+const gd=new THREE.Group(),gr=[],spk=[];gd.position.x=-3;g.add(gd);
+[2,1.5,1].forEach((r,i)=>{const t=tor(r,.06,4,i%2?6:8,EM,.9);t.rotation.y=PI/2;gd.add(t);gr.push(t)});
+for(let i=0;i<8;i++){const a=i/8*6.2832;spk.push(0,0,0,0,Math.cos(a)*2.1,Math.sin(a)*2.1)}gd.add(L(spk,EM,.7));
+const sk=P(40,0xaaffcc,.28);g.add(sk);
+return{g,cam:[-3,5,15],tgt:[1,0,0],update(t,dt,A,D){const k=A*(1-D);cm.forEach(m=>tint(m,CY,CR,k));
+ hr.forEach((r,i)=>{tint(r.material,BL,AM,k*.8);r.rotation.x=t*.4*(i%2?1:-1)});
+ sh.forEach((s,i)=>{const x=-10+((t*.45+i/26)%1)*17.5;s.visible=A>.03&&!(D>.5&&x>-3);s.position.set(x,Math.sin(i*2.4)*1.3,Math.cos(i*2.4)*1.3);s.rotation.x=t*6+i;s.scale.setScalar(A)});
+ pk.forEach((s,i)=>s.position.set(-10+((t*.3+i/22)%1)*17,Math.sin(i*3.1)*1.2,Math.cos(i*3.1)*1.2));
+ ob.forEach((s,i)=>{s.visible=k>.05;s.position.set(7-((t*.35+i/14)%1)*20,Math.sin(i*2)*1.1,Math.cos(i*2)*1.1);s.scale.setScalar(.22*k)});
+ gd.visible=D>.02;gd.scale.setScalar(.001+sm(0,1,D));gr.forEach((r,i)=>r.rotation.x=t*(i+1)*.8);
+ sk.visible=D>.5&&A>.03;for(let i=0;i<40;i++){const f=(t*2+i*.37)%1,a=i*2.4;sk.geometry.attributes.position.setXYZ(i,-3+f*1.2,Math.cos(a)*f*2,Math.sin(a)*f*2)}sk.geometry.attributes.position.needsUpdate=true}}}
+
+/* ===== SLIDE 3: DDoS ===== */
+function s3(){const g=new THREE.Group(),nex=new THREE.Group(),cw=[];g.add(nex);
+[[3.2,0],[2.4,2.9],[1.6,5.2]].forEach(([s,y])=>{const bg=new THREE.BoxGeometry(s,2.4,s),w=wire(bg,CY,.9);w.position.y=y-2;cw.push(w.material);nex.add(w,mesh(bg,mat(CY,.12),[0,y-2,0]))});
+const cM=mat(CY,.95);nex.add(ball(cM,1.3,[0,.6,0]));
+const dg=new THREE.IcosahedronGeometry(6.5,2),dw=wire(dg,BL,.5);nex.add(dw,mesh(dg,mat(BL,.05)));
+const rd=()=>new V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(6.55),ck=[];
+for(let i=0;i<40;i++){const p=rd(),q=p.clone().add(new V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(2.4)).normalize().multiplyScalar(6.55);ck.push(p.x,p.y,p.z,q.x,q.y,q.z)}
+const cracks=L(ck,CR,0);nex.add(cracks);
+const per=new THREE.Group();g.add(per);const pr=tor(15,.12,6,100,EM,.9);pr.rotation.x=PI/2;per.add(pr,wire(new THREE.IcosahedronGeometry(15,2),EM,.2));
+const sw=tor(15,.08,6,100,EM,.8);sw.rotation.x=PI/2;g.add(sw);
+const lb=new THREE.Group(),lp=[];g.add(lb);for(let i=0;i<4;i++){const a=PI/4+i*PI/2,x=Math.cos(a)*10,z=Math.sin(a)*10;lb.add(wire(new THREE.OctahedronGeometry(.9),EM,.9));lb.children[i*1].position.set(x,0,z);lp.push(x,0,z,0,0,0)}
+lb.add(L(lp,EM,.5));const cp=P(48,CY,.5);g.add(cp);
+const N=1600,R0=new Float32Array(N),AN=new Float32Array(N),H=new Float32Array(N),SD=new Float32Array(N),pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){R0[i]=[30,36,42][i%3]+Math.random()*2;AN[i]=Math.random()*6.2832;H[i]=(Math.random()-.5)*5;SD[i]=Math.random()}
+const bot=new THREE.Points(new THREE.BufferGeometry().setAttribute("position",new THREE.BufferAttribute(pos,3)),new THREE.PointsMaterial({color:CR,size:.6,transparent:true,blending:AD,depthWrite:false}));bot.frustumCulled=false;g.add(bot);
+const bl=L(new Array(420).fill(0),CR,.5);bl.frustumCulled=false;g.add(bl);
+return{g,cam:[0,44,24],tgt:[0,0,0],update(t,dt,A,D){const h=A*(1-D);
+ nex.position.set((Math.random()-.5)*h*.5,(Math.random()-.5)*h*.5,(Math.random()-.5)*h*.5);
+ heat(cM,h);cw.forEach(m=>heat(m,h));tint(dw.material,BL,CR,h);dw.material.opacity=.5+h*.4;cracks.material.opacity=sm(.5,1,h);
+ per.visible=D>.02;per.scale.setScalar(.2+.8*sm(0,1,D));const f=(t*.6)%1;sw.visible=D>.5;sw.scale.setScalar(.4+f*1.6);sw.material.opacity=(1-f)*D;lb.scale.setScalar(.001+D);
+ for(let i=0;i<48;i++){const j=i&3,a=PI/4+j*PI/2,p=(t*.3+i*.07)%1,r=45-39*p;cp.geometry.attributes.position.setXYZ(i,Math.cos(a)*r,0,Math.sin(a)*r)}cp.geometry.attributes.position.needsUpdate=true;
+ bot.visible=bl.visible=A>.02;bot.material.opacity=A;bl.material.opacity=.5*A*(1-D*.85);
+ if(bot.visible){for(let i=0;i<N;i++){const p=(t*.35*(.6+SD[i]*.8)+SD[i])%1;let r=R0[i]-(R0[i]-6)*p*A;if(D>.5&&i%20&&r<15)r=15+(15-r)*.7;const a=AN[i]+t*.05*(1-A);
+  pos[i*3]=Math.cos(a)*r;pos[i*3+1]=H[i]*(1-p*A*.7);pos[i*3+2]=Math.sin(a)*r}
+  bot.geometry.attributes.position.needsUpdate=true;const b=bl.geometry.attributes.position;
+  for(let i=0;i<70;i++){b.setXYZ(2*i,pos[i*3],pos[i*3+1],pos[i*3+2]);b.setXYZ(2*i+1,nex.position.x,nex.position.y,nex.position.z)}b.needsUpdate=true}}}}
+
+/* ===== SLIDE 4: RANSOMWARE ===== */
+function s4(){const g=new THREE.Group(),cb=new THREE.BoxGeometry(1.5,1.5,1.5),eg=new THREE.EdgesGeometry(cb);
+const ico=new THREE.IcosahedronGeometry(1.45,0),ca=[...new THREE.EdgesGeometry(ico).attributes.position.array],ip=ico.attributes.position,seen={};
+for(let i=0;i<ip.count;i++){const v=new V3().fromBufferAttribute(ip,i),k=v.toArray().map(x=>x.toFixed(2)).join();if(seen[k])continue;seen[k]=1;ca.push(v.x,v.y,v.z,v.x*1.45,v.y*1.45,v.z*1.45)}
+const cageG=new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(ca,3)),cageM=lmat(VI,.9);
+const pts=[];for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++)pts.push(new V3(x,y,z).multiplyScalar(2.5));
+const lk=new THREE.Group(),cubes=[],tp=[];lk.position.x=-6;g.add(lk);let wave=0;
+pts.forEach((p,i)=>{const c=new THREE.Group(),em=lmat(CY,.9),fm=mat(CY,.12),cage=new THREE.LineSegments(cageG,cageM);c.add(new THREE.LineSegments(eg,em),mesh(cb,fm),cage);c.position.copy(p);lk.add(c);
+ cubes.push({c,em,fm,cage,p,d:p.length()/4.3});tp.push(0,0,0,p.x,p.y,p.z)});
+const tend=L(tp,VI,0);lk.add(tend);
+const rs=new THREE.Group(),rc=[];rs.position.x=7;g.add(rs);
+pts.forEach((p,i)=>{const c=new THREE.Group();c.add(new THREE.LineSegments(eg,lmat(i%2?EM:CY,.95)),mesh(cb,mat(CY,.14)));c.position.copy(p).multiplyScalar(.9);c.scale.setScalar(.001);rs.add(c);rc.push(c)});
+const vault=new THREE.Group(),vg=new THREE.CylinderGeometry(3.5,4.2,2.2,6);vault.add(wire(vg,EM,.9),mesh(vg,mat(EM,.15)),mesh(new THREE.CylinderGeometry(3,3,.1,6),mat(EM,.5),[0,1.2,0]));
+const vr=tor(2.2,.06,6,40,EM,.9);vr.rotation.x=PI/2;vr.position.y=1.5;vault.add(vr);g.add(vault);
+const beam=mesh(new THREE.CylinderGeometry(.35,.35,1,12,1,true),mat(EM,.5));g.add(beam);
+const up=new V3(0,1,0),dv=new V3();
+return{g,cam:[3,6,24],tgt:[1,-1,0],update(t,dt,A,D){wave=Math.min(1,Math.max(0,wave+(A>.5?1:-1)*dt*.45));cageM.color.set(VI).lerp(_c.set(CR),wave);
+ cubes.forEach((q,i)=>{const inf=sm(q.d*.6,q.d*.6+.4,wave);q.em.color.set(CY).lerp(_c.set(CR),inf);q.fm.color.copy(q.em.color);q.fm.opacity=(.12+.25*inf)*(1-.4*D);
+  q.cage.visible=inf>.02;q.cage.scale.setScalar(1+(1-sm(0,.5,inf))*2.5);q.cage.rotation.y=t*.5;
+  q.c.position.set(q.p.x+(Math.random()-.5)*.07*inf,q.p.y+Math.sin(t*1.5+i)*.12*(1-inf)+(Math.random()-.5)*.07*inf,q.p.z+(Math.random()-.5)*.07*inf)});
+ tend.material.opacity=wave*(.4+.4*Math.random())*(1-D*.6);
+ vault.position.set(1,-22+12*sm(0,1,D),0);vault.rotation.y=t*.4;
+ rc.forEach((c,i)=>{c.scale.setScalar(.001+sm(i/27*.6,i/27*.6+.4,D)*.9);c.rotation.y=t*.3});
+ beam.visible=D>.05;beam.material.opacity=.5*D;dv.set(7,0,0).sub(vault.position).add(new V3(0,-1.3,0));const len=dv.length();beam.scale.set(1,len,1);beam.position.set(vault.position.x,vault.position.y+1.3,0).addScaledVector(dv.normalize(),len/2);beam.quaternion.setFromUnitVectors(up,dv)}}}
+
+/* ===== SLIDE 5: MAN-IN-THE-MIDDLE ===== */
+function s5(){const g=new THREE.Group(),towers=[],_v=new V3(),v1=new V3(),v2=new V3();
+const tower=(x,c)=>{const t=new THREE.Group();t.position.set(x,-6,0);for(let i=0;i<4;i++){const r=3-i*.55,cg=new THREE.CylinderGeometry(r*.8,r,3,6),w=wire(cg,c,.8);w.position.y=i*3.2;t.add(mesh(cg,mat(c,.12),[0,i*3.2,0]),w)}
+ t.add(ball(mat(c,1),.7,[0,13.5,0]),L([0,12.5,0,0,13.5,0],c,1));const r=tor(2.2,.05,6,40,c,.8);r.rotation.x=PI/2;r.position.y=13.5;t.add(r);g.add(t);towers.push(r)};
+tower(-14,CY);tower(14,EM);
+const arc=(u,b,o)=>{const x=-14+28*u;return(o||_v).set(x,7.5+7*(1-x*x/196)-b*5.5*Math.exp(-x*x/12),0)};
+const N=44,im=new THREE.InstancedMesh(SP,mat(0xffffff,1),N),dm=new THREE.Object3D(),col=new C();im.frustumCulled=false;for(let i=0;i<N;i++)im.setColorAt(i,col.set(CY));g.add(im);
+const par=new THREE.Group(),pg=new THREE.IcosahedronGeometry(2.2,1),pw=wire(pg,CR,1);par.add(mesh(pg,new THREE.MeshBasicMaterial({color:0x050003}),[0,0,0]),pw,ball(mat(CR,.9),.7));
+const spk=[];for(let i=0;i<14;i++){const v=new V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();spk.push(v.x*2.2,v.y*2.2,v.z*2.2,v.x*3.4,v.y*3.4,v.z*3.4)}par.add(L(spk,CR,1));g.add(par);
+const cl=[],clM=mat(CR,.9);for(let i=0;i<14;i++){const s=ball(clM,.25);g.add(s);cl.push(s)}
+const pb=[],pbM=mat(VI,1);for(let i=0;i<16;i++){const s=ball(pbM,.2);g.add(s);pb.push(s)}
+const pts=[];for(let i=0;i<=40;i++)pts.push(arc(i/40,0,new V3()));
+const tg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),50,2,16,false),tm=mat(BL,0),tw=new THREE.LineSegments(new THREE.WireframeGeometry(tg),lmat(CY,0));g.add(mesh(tg,tm),tw);
+const M=160,hl=[BL,EM].map(c=>{const l=new THREE.Line(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array((M+1)*3),3)),lmat(c,0));l.frustumCulled=false;g.add(l);return l});
+return{g,cam:[0,10,34],tgt:[0,9,0],update(t,dt,A,D){const b=A*(1-D);towers.forEach((r,i)=>r.rotation.z=t*(i?-1:1));
+ for(let i=0;i<N;i++){const u=(t*.1+i/N)%1;arc(u,b);dm.position.copy(_v);dm.scale.setScalar(.32);dm.updateMatrix();im.setMatrixAt(i,dm.matrix);col.set(CY).lerp(_c.set(AM),u>.5?b:0);im.setColorAt(i,col)}
+ im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true;
+ par.position.set(0,9-2*D,-25*(1-sm(0,1,A)));par.rotation.y=t*.6;par.rotation.x=t*.3;par.visible=A>.02;pw.material.opacity=1;
+ cl.forEach((s,i)=>{s.visible=b>.05;const a=t*2+i*.45;s.position.set(par.position.x+Math.cos(a)*3.1,par.position.y+Math.sin(a*1.3)*1.2,Math.sin(a)*3.1);s.scale.setScalar(.25*b)});
+ pb.forEach((s,i)=>{s.visible=A>.05;arc(.5+(i-8)*.02,0,v1);let f=(t*.7+i/16)%1;if(D>.5)f=Math.abs(f*2-1)*.72;s.position.copy(par.position).lerp(v1,f)});
+ tm.opacity=D*.1;tw.material.opacity=D*.2;
+ hl.forEach((l,s)=>{l.material.opacity=D;const a=l.geometry.attributes.position;for(let i=0;i<=M;i++){const u=i/M;arc(u,b,v1);arc(Math.min(1,u+.004),b,v2);const tx=v2.x-v1.x,ty=v2.y-v1.y,n=Math.hypot(tx,ty)||1,an=u*50+t*3+s*PI;
+  a.setXYZ(i,v1.x-ty/n*Math.cos(an)*1.5,v1.y+tx/n*Math.cos(an)*1.5,Math.sin(an)*1.5)}a.needsUpdate=true})}}}
+
+/* ===== SLIDE 6: ZERO-TRUST ECOSYSTEM ===== */
+function s6(){const g=new THREE.Group(),sh=[],nodes=[],hp=[];
+g.add(wire(new THREE.IcosahedronGeometry(2.6,1),CY,.9),ball(mat(CY,.9),1.4));
+[[6,CY],[8.5,EM],[11,BL]].forEach(([r,c],i)=>{const w=wire(new THREE.IcosahedronGeometry(r,2),c,.3-i*.04);g.add(w);sh.push(w)});
+for(let i=0;i<8;i++){const a=i/8*6.2832,x=Math.cos(a)*22,z=Math.sin(a)*22,n=new THREE.Group();n.position.set(x,Math.sin(i*2)*2,z);
+ n.add(wire(new THREE.BoxGeometry(2.2,2.2,2.2),CY,.9),ball(mat(EM,.8),.5),wire(new THREE.IcosahedronGeometry(3.2,1),EM,.45));g.add(n);nodes.push(n);hp.push(0,0,0,x,n.position.y,z)}
+g.add(L(hp,EM,.45));const pl=P(32,0xaaffdd,.6);g.add(pl);
+const ring=tor(22,.08,6,120,EM,.6);ring.rotation.x=PI/2;g.add(ring);
+const out=new THREE.Group(),tk=[];out.add(tor(30,.07,6,120,CY,.6));for(let k=0;k<96;k++){const a=k/96*6.2832,l=k%4?.5:1.3;tk.push(Math.cos(a)*30,Math.sin(a)*30,0,Math.cos(a)*(30+l),Math.sin(a)*(30+l),0)}out.add(L(tk,CY,.6));out.rotation.x=PI/2;g.add(out);
+const sc=new THREE.Group();sc.add(mesh(new THREE.RingGeometry(1,30,64,1,0,.7),new THREE.MeshBasicMaterial({color:EM,transparent:true,opacity:.22,blending:AD,depthWrite:false,side:THREE.DoubleSide})));sc.children[0].rotation.x=-PI/2;g.add(sc);
+const col=[],dd=[];for(let i=0;i<7;i++){const c=tor(13+i*2.2,.03,4,80,i%2?BL:CY,.35);c.rotation.x=PI/2;c.position.y=-4+i*1.4;g.add(c)}
+return{g,cam:[38,24,42],tgt:[0,0,0],update(t){sh.forEach((w,i)=>w.rotation.set(t*.12*(i+1),t*.2*(i%2?-1:1),0));nodes.forEach((n,i)=>{n.rotation.y=t*.5+i;n.children[2].rotation.y=-t*.4});
+ sc.rotation.y=-t*.9;out.rotation.z=t*.1;for(let i=0;i<32;i++){const j=i&7,n=nodes[j].position,f=(t*.4+i*.11)%1;pl.geometry.attributes.position.setXYZ(i,n.x*f,n.y*f,n.z*f)}pl.geometry.attributes.position.needsUpdate=true}}}
+
+/* ---------- slide data ---------- */
+const scenes=[s1(),s2(),s3(),s4(),s5(),s6()];scenes.forEach(s=>{s.g.visible=false;scene.add(s.g)});
+const D=[
+{t:"Overview: The Core Information System",sev:"BASELINE",c:"#00f3ff",sim:0,how:"An information system collects, stores, processes and shares data through databases, application servers, networks and client devices. Every cyberattack targets one or more pillars of the CIA Triad: <b>Confidentiality</b> (only authorised people read data), <b>Integrity</b> (data stays accurate and untampered) and <b>Availability</b> (systems respond when needed).",def:["Classify data and map every asset","Encrypt data at rest and in transit","Enforce access control and audit logs","Build redundancy and test recovery plans"],st:"ALL SYSTEMS NOMINAL"},
+{t:"SQL Injection (SQLi)",sev:"CRITICAL",c:"#ff003c",sim:1,how:"Attackers type SQL fragments such as <code>' OR 1=1 --</code> into unvalidated inputs. The application glues that text into a query, so the database runs attacker-controlled logic: bypassing logins, dumping tables or changing records.",def:["Use prepared statements (parameterized queries)","Validate and sanitize input with allow-lists","Give database accounts least privilege","Run a WAF and watch for odd query patterns"]},
+{t:"DDoS: Distributed Denial of Service",sev:"HIGH",c:"#ff9900",sim:1,how:"A botnet of hijacked devices floods the target with requests. Bandwidth, CPU and database connection pools run out, so legitimate users are refused service while the core overheats.",def:["Scrub traffic and apply rate limiting","Distribute load with a CDN and Anycast","Auto-scale behind load balancers","Prepare upstream filtering and an incident runbook"]},
+{t:"Ransomware and Cryptographic Lockdown",sev:"CRITICAL",c:"#ff003c",sim:1,how:"Malware gets a foothold, spreads sideways through the network and encrypts files and databases. The attacker demands payment for the key, and often steals data first to add pressure (double extortion).",def:["Keep 3-2-1 immutable, offline backups","Segment the network with zero-trust rules","Deploy EDR with behavioural detection","Patch quickly and train staff on phishing"]},
+{t:"Man-in-the-Middle (MitM)",sev:"HIGH",c:"#ff9900",sim:1,how:"An attacker slips between two parties, for example through rogue Wi-Fi or ARP/DNS spoofing. Unencrypted traffic can be read or silently altered before it is forwarded, so neither side notices.",def:["Enforce TLS 1.3 everywhere","Enable HSTS and certificate pinning","Use VPN or zero-trust tunnels","Reject invalid certificates and untrusted networks"]},
+{t:"Zero-Trust Security Architecture",sev:"RESILIENT",c:"#00ff88",sim:0,how:"Defense-in-depth layers independent controls so no single failure becomes a breach. Identity is verified continuously, every request is authorised, and telemetry feeds automated response across the whole ecosystem.",def:["MFA and continuous authentication","Real-time SIEM monitoring","Automated threat response (SOAR)","Least privilege and micro-segmentation"],st:"ZERO TRUST ACTIVE"}];
+const ST=["SYSTEM NOMINAL","BREACH DETECTED: ATTACK IN PROGRESS","DEFENSE ENGAGED: THREAT NEUTRALIZED"];
+/* ---------- state & UI ---------- */
+let cur=0,mode=0,A=0,Dd=0,trans=0,ap=0,auto=false;const camT=new V3(),tgtT=new V3(),clock=new THREE.Clock(),panel=$("#panel");
+let ac;const beep=(f,d,v=.04,ty="square")=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain(),n=ac.currentTime;o.type=ty;o.frequency.value=f;gn.gain.setValueAtTime(v,n);gn.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(gn);gn.connect(ac.destination);o.start();o.stop(n+d)}catch(e){}};
+function setMode(m){mode=m;document.body.dataset.mode=m;document.querySelectorAll("#sim .btn").forEach(b=>b.classList.toggle("on",+b.dataset.m===m));$("#status").textContent=D[cur].st||ST[m];
+ if(m===1){[0,180,360].forEach((d,i)=>setTimeout(()=>beep(i%2?660:880,.15),d))}if(m===2){beep(520,.2,.05,"sine");setTimeout(()=>beep(780,.35,.05,"sine"),160)}}
+function go(i){cur=(i+6)%6;const d=D[cur],s=scenes[cur];scenes.forEach((x,j)=>x.g.visible=j===cur);ap=0;trans=3;camT.set(...s.cam);tgtT.set(...s.tgt);
+ $("#cnt").textContent=String(cur+1).padStart(2,"0")+" / 06";$("#sim").classList.toggle("off",!d.sim);
+ panel.innerHTML=`<span class="sev" style="color:${d.c};box-shadow:0 0 10px ${d.c}55">THREAT LEVEL: ${d.sev}</span><h2>${d.t}</h2><h3>HOW THE ATTACK WORKS</h3><p>${d.how}</p><h3>HOW TO PROTECT AND DEFEND</h3><ul>${d.def.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+ panel.querySelectorAll("li").forEach(li=>li.onclick=()=>li.classList.toggle("ok"));setMode(0)}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+document.querySelectorAll("#sim .btn").forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+$("#tp").onclick=()=>panel.classList.toggle("hide");
+$("#ao").onclick=e=>{auto=!auto;e.target.classList.toggle("on",auto);e.target.textContent="AUTO-ORBIT: "+(auto?"ON":"OFF")};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);else if(D[cur].sim&&"123".includes(e.key))setMode(+e.key-1)});
+addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)});
+if(innerWidth<820)panel.classList.add("hide");
+go(0);
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,k=1-Math.exp(-dt*2.5);
+ A+=((mode>=1?1:0)-A)*k;Dd+=((mode===2?1:0)-Dd)*k;bloom.strength=1.1+A*.35;
+ if(trans>0){trans-=dt;const q=1-Math.exp(-dt*2.6);camera.position.lerp(camT,q);controls.target.lerp(tgtT,q)}
+ const s=scenes[cur];ap=Math.min(1,ap+dt*1.2);s.g.scale.setScalar(.2+.8*(1-Math.pow(1-ap,3)));s.update(t,dt,A,Dd);
+ controls.autoRotate=auto;controls.update();composer.render();if(!window.__ok){window.__ok=1;$("#boot").remove()}})();
+};
+</script>
+<script>
+(()=>{
+const base="https://cdn.jsdelivr.net/npm/three@0.147.0/",files=["build/three.min.js","examples/js/controls/OrbitControls.js","examples/js/shaders/CopyShader.js","examples/js/shaders/LuminosityHighPassShader.js","examples/js/postprocessing/EffectComposer.js","examples/js/postprocessing/RenderPass.js","examples/js/postprocessing/ShaderPass.js","examples/js/postprocessing/MaskPass.js","examples/js/postprocessing/UnrealBloomPass.js"];
+const boot=document.getElementById("boot"),bt=document.getElementById("bt");let dead=0;
+const fail=e=>{if(dead||window.__ok)return;dead=1;boot.classList.add("err");bt.innerHTML="Could not start the presentation.<br>"+String(e&&e.message||e).replace(/</g,"&lt;")+"<br>The 3D engine loads from cdn.jsdelivr.net and needs WebGL. Check your connection and browser settings, then try again.<br><button class='btn' id='rl'>RELOAD</button>";document.getElementById("rl").onclick=()=>location.reload()};
+const load=f=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=base+f;s.async=false;const to=setTimeout(()=>no(new Error("Timed out loading "+f)),20000);s.onload=()=>{clearTimeout(to);ok()};s.onerror=()=>{clearTimeout(to);no(new Error("Could not load "+f))};document.head.appendChild(s)});
+addEventListener("error",e=>fail(e.error||e.message));
+(async()=>{try{for(let i=0;i<files.length;i++){bt.textContent="Loading 3D engine "+(i+1)+" / "+files.length+"…";await load(files[i])}
+if(!window.THREE||!THREE.UnrealBloomPass)throw new Error("Post-processing modules are missing");
+bt.textContent="Building scene…";window.__start();
+const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600&display=swap";document.head.appendChild(f)}catch(e){fail(e)}})();
+})();
+</script>
+</body>
+</html>
