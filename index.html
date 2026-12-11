@@ -5,6 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Information Security: The Types of Cyberattacks on Information Systems</title>
 <style>
+ .credits-panel {
+  position: fixed;
+  bottom: 24px; /* На одном уровне с кнопками PREVIOUS / NEXT */
+  left: 50%;
+  transform: translateX(-50%); /* Центрирование по горизонтали, прямо под ALL SYSTEMS NOMINAL */
+  
+  display: flex;
+  gap: 24px;
+  padding: 8px 18px;
+  
+  /* Стеклянный темный фон и неоновая рамка в стиле карточки слева */
+  background: rgba(6, 18, 24, 0.75);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+  
+  /* Шрифт в стиле интерфейса */
+  font-family: 'Orbitron', 'Rajdhani', 'Share Tech Mono', monospace, sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  z-index: 1000;
+  pointer-events: none; /* Чтобы блок не мешал вращать 3D-модель мышкой */
+}
+
+.credit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.credit-label {
+  color: #00e5ff; /* Неоново-бирюзовый цвет заголовков */
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.credit-value {
+  color: #e0f7fa; /* Светлый текст */
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Адаптация для узких экранов, чтобы не наезжало на кнопки */
+@media (max-width: 768px) {
+  .credits-panel {
+    bottom: 70px;
+    flex-direction: column;
+    gap: 4px;
+    width: max-content;
+  }
+}
+
 :root{color-scheme:dark;--bg:#03050a;--cy:#00f3ff;--em:#00ff88;--cr:#ff003c;--acc:#00f3ff;--glass:rgba(6,14,24,.55);--ink:#cfeaff;--sa-t:env(safe-area-inset-top,0px);--sa-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:500 15px/1.45 Rajdhani,system-ui,sans-serif}
